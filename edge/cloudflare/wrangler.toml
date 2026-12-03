@@ -1,0 +1,24 @@
+name = "sparky-edge"
+main = "src/index.ts"
+compatibility_date = "2026-01-15"
+compatibility_flags = ["nodejs_compat"]
+
+# One Durable Object keeps sparky.wasm loaded for POST /draft and POST /weights.
+[durable_objects]
+bindings = [
+  { name = "SPARKY_DO", class_name = "SparkyEdgeDO" }
+]
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["SparkyEdgeDO"]
+
+# Optional R2 bucket for `.spky` files from the Python trainer.
+[[r2_buckets]]
+binding = "SPARKY_WEIGHTS"
+bucket_name = "sparky-weights"
+
+[vars]
+SPARKY_CHECKPOINT_PREFIX = "deepseek"
+# Set SPARKY_AUTH_TOKEN via `wrangler secret put SPARKY_AUTH_TOKEN`.
+# For local `wrangler dev` without a token, set SPARKY_ALLOW_UNAUTH = "true" in `.dev.vars`.

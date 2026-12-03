@@ -1,0 +1,64 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.eggs/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.venv/
+venv/
+dist/
+build/
+
+# C / WASM intermediate build outputs
+c/build/
+c/sparky-test
+c/sparky-test-asan
+c/*.o
+c/*.a
+c/*.wasm
+*.dSYM/
+
+# Keep the inference-only Cloudflare Worker WASM runtime tracked
+!edge/cloudflare/src/sparky.wasm
+
+# Node / Cloudflare Worker local state & secrets
+node_modules/
+edge/cloudflare/node_modules/
+edge/cloudflare/.wrangler/
+.wrangler/
+.dev.vars
+.dev.vars.*
+.env
+.env.*
+*.pem
+*.key
+
+# Training scratch, raw logs, and intermediate PyTorch/HF dumps
+checkpoints/
+versions/
+*.pt
+*.pth
+*.safetensors
+*.npz
+*.jsonl
+*.jsonl.gz
+*.ndjson
+*.log
+*.tmp
+
+# Keep final `.spky` edge checkpoints in `weights/` tracked; ignore stray `.spky` elsewhere
+*.spky
+!weights/
+!weights/*.spky
+
+# OS / Editor
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+*~
+.idea/
+.vscode/
